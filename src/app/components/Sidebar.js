@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { DashboardIcon, UsersIcon, ReportIcon, ProfileIcon, LogoutIcon } from './Icons';
+import { DashboardIcon, UsersIcon, ReportIcon, ProfileIcon, LogoutIcon, EFileIcon } from './Icons';
 
 export default function Sidebar() {
     const { userData } = useAuth();
@@ -23,6 +23,7 @@ export default function Sidebar() {
         { name: 'Dashboard', href: '/dashboard', icon: DashboardIcon },
         { name: 'Manajemen Pengguna', href: '/dashboard/manajemen-pengguna', icon: UsersIcon },
         { name: 'Laporan Masuk', href: '/dashboard/laporan', icon: ReportIcon },
+        { name: 'E-File', href: '/dashboard/e-file', icon: EFileIcon },
     ];
 
       const perangkatMenu = [
@@ -30,6 +31,7 @@ export default function Sidebar() {
         { name: 'Profil Saya', href: '/dashboard/profil', icon: ProfileIcon },
         { name: 'Kirim Laporan', href: '/dashboard/kirim-laporan', icon: ReportIcon },
         { name: 'Riwayat Laporan', href: '/dashboard/riwayat-laporan', icon: ReportIcon },
+        { name: 'E-File', href: '/dashboard/e-file', icon: EFileIcon },
     ];
 
     const navLinks = userData?.role === 'admin' ? adminMenu : perangkatMenu;
